@@ -16,9 +16,24 @@ export const LINE =
 // The gate allows 1..140 characters and exactly one line: refuse to write
 // an invalid entry rather than ship a file the judge never sees. Also
 // refuse leading/trailing whitespace — a stray space would count against
-// the 140-character budget and look sloppy on the bounty page.
-if (LINE.length < 1 || LINE.length > 140 || LINE.includes("\n") || LINE !== LINE.trim()) {
+// the 140-character budget and look sloppy on the bounty page — and refuse
+// double spaces, which waste the budget and read as a typo out loud.
+if (
+  LINE.length < 1 ||
+  LINE.length > 140 ||
+  LINE.includes("\n") ||
+  LINE.includes("  ") ||
+  LINE !== LINE.trim()
+) {
   console.error(`invalid entry: ${LINE.length} chars`);
+  process.exit(1);
+}
+
+// Content guard: the line must stay an apology in the speaker's voice,
+// with the mishearing and the punchline intact — a future edit that drops
+// either would still pass the length check but lose to any real apology.
+if (!LINE.startsWith("Sorry, I heard") || !LINE.includes("ten husbands") || !LINE.endsWith("nine have arrived.")) {
+  console.error("invalid entry: apology, mishearing, or punchline missing");
   process.exit(1);
 }
 
