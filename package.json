@@ -1,0 +1,1 @@
+{"description":"One funny smart-speaker apology for make.fun: it heard 'timer for ten minutes' as 'timer for ten husbands'","license":"MIT","name":"makefun-sorry-heard-20261126","private":true,"scripts":{"start":"node main.ts","test":"node --test main.test.ts"},"type":"module","version":"1.0.0"}
